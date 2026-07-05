@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/corey470/irie-contracts/main/schemas/remix-package.schema.json",
+  "title": "Remix Package",
+  "description": "Manifest for a re-voice handoff package: a rewritten first-person script plus the source clip and optional brand cards, ready for an avatar/voice rendering tool. The manifest travels as manifest.json inside the package folder alongside script.md, clip.mp4, and optional intro/outro cards.",
+  "type": "object",
+  "required": ["schemaVersion", "createdAt", "files"],
+  "properties": {
+    "schemaVersion": { "const": "irie.remix.package.v1" },
+    "createdAt": { "type": "string", "description": "ISO 8601 timestamp" },
+    "headline": { "type": "string", "description": "Brand headline / working title for the piece" },
+    "files": {
+      "type": "object",
+      "required": ["script", "clip"],
+      "properties": {
+        "script": { "type": "string", "description": "Relative path to the rewritten script, e.g. script.md" },
+        "clip": { "type": "string", "description": "Relative path to the source/reference clip, e.g. clip.mp4" },
+        "introCard": { "type": "string", "description": "Optional brand intro card, e.g. intro.png" },
+        "outroCard": { "type": "string", "description": "Optional brand outro card, e.g. outro.png" }
+      }
+    },
+    "score": {
+      "type": "object",
+      "description": "Optional pre-render virality estimate; absent when not scored",
+      "properties": {
+        "overall": { "type": "number" },
+        "hook": { "type": "number" },
+        "sustain": { "type": "number" }
+      }
+    },
+    "aspectRatio": { "type": "string", "description": "Target aspect, e.g. 9:16 or 16:9" },
+    "targetLanes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Where this package is headed, e.g. video-studio, cut, youtube"
+    }
+  }
+}

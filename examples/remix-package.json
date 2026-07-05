@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "irie.remix.package.v1",
+  "createdAt": "2026-07-05T15:00:00Z",
+  "headline": "Habits Beat Gear",
+  "files": {
+    "script": "script.md",
+    "clip": "clip.mp4",
+    "introCard": "intro.png",
+    "outroCard": "outro.png"
+  },
+  "score": { "overall": 74, "hook": 81, "sustain": 62 },
+  "aspectRatio": "9:16",
+  "targetLanes": ["video-studio", "cut"]
+}

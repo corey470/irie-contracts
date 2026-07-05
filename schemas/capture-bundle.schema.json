@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/corey470/irie-contracts/main/schemas/capture-bundle.schema.json",
+  "title": "Capture Bundle",
+  "description": "Manifest for a captured source folder: video plus transcript plus optional knowledge assets. Produced by a capture tool; consumed by remixers and knowledge pipelines. The manifest travels at the bundle root as bundle.json; sibling files (video.mp4, transcript.txt, transcript.srt, knowledge/) are referenced by the files block.",
+  "type": "object",
+  "required": ["schemaVersion", "title", "capturedAt", "files"],
+  "properties": {
+    "schemaVersion": { "const": "irie.capture.bundle.v1" },
+    "title": { "type": "string", "description": "Human display name for the capture" },
+    "capturedAt": { "type": "string", "description": "ISO 8601 timestamp" },
+    "sourceUrl": { "type": "string", "description": "Where the source came from" },
+    "route": { "type": "string", "description": "Content classification chosen at capture time (e.g. educational-workshop)" },
+    "topics": { "type": "array", "items": { "type": "string" }, "description": "Up to ~12 topic tags" },
+    "files": {
+      "type": "object",
+      "description": "Which artifacts exist in the bundle folder, as relative paths",
+      "required": ["video"],
+      "properties": {
+        "video": { "type": "string", "description": "Relative path, e.g. video.mp4" },
+        "transcript": { "type": "string", "description": "Plain-text transcript, e.g. transcript.txt" },
+        "srt": { "type": "string", "description": "Timed transcript, e.g. transcript.srt" },
+        "knowledge": { "type": "string", "description": "Knowledge folder with summary.md / build-prompt.md etc." }
+      }
+    },
+    "summary": { "type": "string", "description": "Short summary of the capture (first lines of knowledge/summary.md)" }
+  }
+}

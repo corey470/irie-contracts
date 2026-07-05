@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "irie.cut.bundle.v1",
+  "kind": "single",
+  "source": "pam",
+  "title": "Growth Mindset",
+  "artist": "Sample Artist",
+  "album": "Foundations Vol. 1",
+  "trackNo": 3,
+  "durationSec": 180,
+  "persona": null,
+  "audio": "data:audio/mpeg;base64,SUQzBA...",
+  "cover": "data:image/jpeg;base64,/9j/4AAQ...",
+  "clips": ["data:video/mp4;base64,AAAAIGZ0..."],
+  "lyrics": "Welcome\nTo the journey",
+  "lines": [
+    { "start": 0, "end": 5, "text": "Welcome" },
+    { "start": 5, "end": 10, "text": "To the journey" }
+  ],
+  "campaign": {
+    "channel": "YouTube",
+    "teaser": "New single release"
+  }
+}

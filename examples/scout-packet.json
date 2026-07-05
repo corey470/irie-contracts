@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "irie.scout.packet.v1",
+  "generatedAt": "2026-07-05T14:22:18Z",
+  "nicheName": "Festival Camping Essentials",
+  "propertyName": "Festival Gear Setup",
+  "angle": "Organized camp starts before you pack.",
+  "targetBuyer": "First-time festival campers",
+  "buyerProblem": "Campsites turn into loose-gear piles.",
+  "decision": "build",
+  "decisionReasons": [
+    "Operator has lived festival experience and clear product judgment.",
+    "Evidence gate passed with 8 supporting records."
+  ],
+  "researchStatus": "scored",
+  "researchSources": [
+    {
+      "id": "src-001",
+      "sourceType": "web_search",
+      "url": "https://example.com/festival-packing",
+      "title": "Festival Packing Tips",
+      "fetchedAt": "2026-07-02T10:15:00Z",
+      "status": "ok",
+      "query": "festival camping organization"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-001",
+      "sourceId": "src-001",
+      "sourceUrl": "https://example.com/festival-packing",
+      "excerpt": "Use pouches to group items by use case instead of throwing everything in one bag.",
+      "summary": "Organization by use case beats random packing.",
+      "evidenceType": "product_category",
+      "supportsScore": "product_depth",
+      "confidence": "high"
+    }
+  ],
+  "evidenceGate": {
+    "passed": true,
+    "status": "scored",
+    "failures": [],
+    "counts": { "buyer_problem": 3, "product_category": 5 }
+  },
+  "scores": {
+    "demand": 78,
+    "operatorFit": 88,
+    "contentDepth": 84,
+    "productDepth": 76,
+    "trafficPath": 74,
+    "trustRisk": 38,
+    "total": 77
+  },
+  "subNiches": [
+    {
+      "id": "camp-organization",
+      "title": "Camp Organization",
+      "path": "/category/camp-organization/",
+      "buyerProblem": "Campsites turn into loose-gear piles."
+    }
+  ],
+  "leadMagnetIdeas": [
+    "Festival Packing Checklist by Use Case",
+    "Low-Drama Camp Organization Printable"
+  ],
+  "trafficChannels": [
+    "Seasonal Pinterest pins (4 weeks pre-festival)",
+    "Email capture via lead magnet"
+  ],
+  "complianceNotes": [
+    "Do not claim personal testing without proof.",
+    "Affiliate disclosure visible before all product links.",
+    "Use honest notes for product limitations."
+  ]
+}

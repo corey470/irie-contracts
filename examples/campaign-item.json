@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "irie.campaign.item.v1",
+  "id": "c7a3d1f4-9e82-4a2c-8f1b-3d6e2a7c5b91",
+  "runId": "run-festival-2026-q3",
+  "platform": "x",
+  "format": "thread",
+  "title": "Festival Camp Organization: 5-Habit Routine",
+  "hook": "Your campsite turns into a pile when you're tired. Here's the one habit that stops it.",
+  "body": "1/ Campsites turn into loose-gear piles when you're tired, hot, and dusty. One simple routine stops that.\n\n2/ Organize by use case, not by how much space you have...",
+  "cta": "Get the packing checklist. Organize before you pack.",
+  "slides": null,
+  "status": "approved",
+  "mode": "approval",
+  "scheduledFor": "2026-07-15T09:00:00Z",
+  "approvalStatus": "approved",
+  "postedAt": null,
+  "postedUrl": null,
+  "validation": { "ok": true },
+  "metadata": {
+    "contentBrief": "Low-drama festival camp organization",
+    "mediaAsset": { "type": "image", "path": "assets/festival-camp-hero.jpg", "status": "ready" }
+  },
+  "position": 3
+}

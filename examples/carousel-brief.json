@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "irie.carousel.brief.v1",
+  "topic": "Festival camp organization",
+  "sourceText": "Campsites turn into loose-gear piles when you're tired, hot, and dusty. Organization is a habit, not expensive gear: keep essentials on your body, group everything else by use case, keep valuables out of view, and make cleanup visible.",
+  "unforgettableSentence": "Organized camp is built on habits, not gear.",
+  "audience": "First-time festival campers",
+  "offer": "Free packing checklist by use case",
+  "platform": "instagram",
+  "voice": "Warm, direct, practical, low-drama",
+  "campaignAngle": "Low-Drama Camp",
+  "designSystem": {
+    "label": "Clean editorial",
+    "rule": "No fear imagery; organized camp photos only",
+    "visual": "Warm afternoon light, grouped pouches"
+  },
+  "styleControls": {
+    "typography": "Bold sans headlines",
+    "feel": "Calm and competent",
+    "layout": "Hook, pain, three habits, proof, CTA",
+    "imagePresence": "Photo-led"
+  },
+  "slideCount": 7
+}

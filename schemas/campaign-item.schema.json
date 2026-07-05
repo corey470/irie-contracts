@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/corey470/irie-contracts/main/schemas/campaign-item.schema.json",
+  "title": "Campaign Item",
+  "description": "One scheduled piece of content in a campaign calendar: what it says, where it posts, and — critically — its approval state. Items in approval mode never post until a human says yes.",
+  "type": "object",
+  "required": ["schemaVersion", "id", "platform", "format", "title", "body", "status", "mode"],
+  "properties": {
+    "schemaVersion": { "const": "irie.campaign.item.v1" },
+    "id": { "type": "string", "description": "Stable id for routing and tracking" },
+    "runId": { "type": "string", "description": "The campaign/content run this item belongs to" },
+    "platform": { "enum": ["x", "linkedin", "threads", "instagram", "facebook", "tiktok", "substack"] },
+    "format": { "enum": ["single", "long_post", "thread", "carousel_storyboard", "note"] },
+    "title": { "type": "string" },
+    "hook": { "type": "string", "description": "Opening line" },
+    "body": { "type": "string" },
+    "cta": { "type": "string" },
+    "slides": { "type": ["array", "null"], "description": "Slide objects when format is carousel_storyboard" },
+    "status": { "enum": ["draft", "pending_approval", "approved", "scheduled", "posted", "rejected", "failed"] },
+    "mode": {
+      "enum": ["approval", "autopilot"],
+      "description": "approval = human gate before posting; autopilot = posts when scheduled"
+    },
+    "scheduledFor": { "type": ["string", "null"], "description": "ISO 8601; null means manual post" },
+    "approvalStatus": { "enum": ["not_requested", "pending", "approved", "rejected", "expired", "cancelled"] },
+    "postedAt": { "type": ["string", "null"] },
+    "postedUrl": { "type": ["string", "null"] },
+    "validation": { "type": "object", "description": "Platform-compliance check results, e.g. { ok: true }" },
+    "metadata": { "type": "object", "description": "Flexible extras: media asset refs, tracking, edit history" },
+    "position": { "type": "integer", "description": "Order within the run" }
+  }
+}

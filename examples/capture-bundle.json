@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "irie.capture.bundle.v1",
+  "title": "Workshop: Advanced Fundamentals",
+  "capturedAt": "2026-07-05T14:30:00Z",
+  "sourceUrl": "https://example.com/workshop-recording",
+  "route": "educational-workshop",
+  "topics": ["education", "skill-building"],
+  "files": {
+    "video": "video.mp4",
+    "transcript": "transcript.txt",
+    "srt": "transcript.srt",
+    "knowledge": "knowledge/"
+  },
+  "summary": "A 45-minute workshop on building durable habits, captured with chapters and a full transcript."
+}

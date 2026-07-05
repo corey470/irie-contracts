@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "irie.media.package.v1",
+  "version": "1.0.0",
+  "exportedAt": "2026-07-05T14:30:00Z",
+  "sourceContext": {
+    "type": "imported",
+    "label": "Episode 5 Campaign",
+    "productMode": "integration"
+  },
+  "project": {
+    "id": "proj-ep-5",
+    "name": "Campaign: Episode 5",
+    "timeline": { "duration": 45, "clips": [] },
+    "canvas": { "id": "cv-1", "ratio": "9:16", "layers": [] },
+    "readiness": {
+      "status": "blocked",
+      "blockers": ["Awaiting brand-kit approval"]
+    }
+  },
+  "files": {
+    "project": "project.json",
+    "heroVideo": "renders/hero-916.mp4",
+    "brandKit": "brand/kit.json"
+  },
+  "packageValidation": {
+    "version": "irie.media.package.validation.v1",
+    "checkedAt": "2026-07-05T14:30:00Z",
+    "status": "warning",
+    "checks": []
+  },
+  "exportGate": "blocked-faceless-review"
+}

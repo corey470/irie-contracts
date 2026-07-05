@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/corey470/irie-contracts/main/schemas/scout-packet.schema.json",
+  "title": "Scout Packet (envelope)",
+  "description": "The research-to-build handoff envelope: a niche/opportunity investigation with its decision, evidence gate, and scores. This public schema documents the ENVELOPE — ids, statuses, gates, and where evidence attaches — not the private scoring rubric behind the numbers. A packet without evidence records cannot pass its gate; that discipline is the point.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "nicheName", "decision", "researchStatus", "evidenceGate", "scores"],
+  "properties": {
+    "schemaVersion": { "const": "irie.scout.packet.v1" },
+    "generatedAt": { "type": "string", "description": "ISO 8601 timestamp" },
+    "nicheName": { "type": "string" },
+    "propertyName": { "type": "string", "description": "The site/property this research would become" },
+    "angle": { "type": "string", "description": "Consumer promise / story angle" },
+    "targetBuyer": { "type": "string" },
+    "buyerProblem": { "type": "string" },
+    "decision": {
+      "enum": ["build", "refine", "skip"],
+      "description": "The gate outcome. skip is a first-class, celebrated result."
+    },
+    "decisionReasons": { "type": "array", "items": { "type": "string" } },
+    "researchStatus": {
+      "enum": ["research_not_run", "sources_collected", "evidence_insufficient", "ready_to_score", "scored"]
+    },
+    "researchSources": {
+      "type": "array",
+      "description": "Where the evidence came from",
+      "items": {
+        "type": "object",
+        "required": ["id", "sourceType", "url", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "sourceType": { "type": "string" },
+          "url": { "type": "string" },
+          "title": { "type": "string" },
+          "fetchedAt": { "type": "string" },
+          "status": { "type": "string" },
+          "query": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Evidence records; every score claim points back to these by id",
+      "items": {
+        "type": "object",
+        "required": ["id", "sourceId", "evidenceType", "confidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "sourceId": { "type": "string" },
+          "sourceUrl": { "type": "string" },
+          "excerpt": { "type": "string" },
+          "summary": { "type": "string" },
+          "evidenceType": { "type": "string" },
+          "supportsScore": { "type": "string" },
+          "confidence": { "enum": ["low", "medium", "high"] }
+        }
+      }
+    },
+    "evidenceGate": {
+      "type": "object",
+      "description": "Pass/fail gate that blocks scoring until enough evidence exists",
+      "required": ["passed", "status"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "status": { "type": "string" },
+        "failures": { "type": "array", "items": { "type": "string" } },
+        "counts": { "type": "object", "description": "Evidence counts by type" }
+      }
+    },
+    "scores": {
+      "type": "object",
+      "description": "Named 0-100 scores plus total. How they are computed is producer-private.",
+      "required": ["total"],
+      "properties": {
+        "total": { "type": "number" }
+      },
+      "additionalProperties": { "type": "number" }
+    },
+    "subNiches": {
+      "type": "array",
+      "description": "Category hubs the property would launch with (envelope only)",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "path"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "path": { "type": "string" },
+          "buyerProblem": { "type": "string" }
+        }
+      }
+    },
+    "leadMagnetIdeas": { "type": "array", "items": { "type": "string" } },
+    "trafficChannels": { "type": "array", "items": { "type": "string" } },
+    "complianceNotes": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "irie.videostudio.job.v1",
+  "source": "content-world",
+  "createdAt": "2026-07-05T10:00:00Z",
+  "approval": {
+    "required": true,
+    "reason": "Requires owner approval before avatar/b-roll generation spends credits",
+    "spendRisk": "metered"
+  },
+  "productionItem": {
+    "id": "episode-video-01",
+    "kind": "episode_video",
+    "title": "Episode 1: Foundation",
+    "sourceArtifact": "scripts/ep01-script.md"
+  },
+  "world": {
+    "id": "world-abc",
+    "slug": "sample-world",
+    "title": "The Building Principle"
+  },
+  "story": {
+    "spine": {
+      "origin": "A real problem facing learners",
+      "tension": "Knowing vs. doing",
+      "lesson": "Consistency compounds"
+    },
+    "metaphor": "Building your own foundation",
+    "emotionalGoal": "Inspire confidence without hype",
+    "signatureLines": ["Done is better than perfect"]
+  },
+  "video": {
+    "platform": "YouTube",
+    "aspectRatio": "16:9",
+    "mode": "talking-head",
+    "talkingHeadScript": {
+      "content": "This is Foundation — the first principle...",
+      "sourceArtifact": "scripts/ep01-script.md"
+    },
+    "brollPrompts": ["Cinematic wide shots of practical work in progress"],
+    "thumbnailPrompt": "Confident clarity, warm dark-gold palette"
+  },
+  "expectedOutputs": ["talking-head render", "b-roll", "thumbnail", "YouTube export"]
+}

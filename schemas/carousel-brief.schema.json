@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/corey470/irie-contracts/main/schemas/carousel-brief.schema.json",
+  "title": "Carousel Brief",
+  "description": "The input packet for a carousel/deck generator: one idea plus voice, audience, and design constraints in; a 5-to-9-slide campaign deck out. Formalizes what was previously an informal payload.",
+  "type": "object",
+  "required": ["schemaVersion", "topic", "sourceText"],
+  "properties": {
+    "schemaVersion": { "const": "irie.carousel.brief.v1" },
+    "topic": { "type": "string", "description": "Campaign subject or idea" },
+    "sourceText": { "type": "string", "description": "The full source copy or brief the deck is built from" },
+    "unforgettableSentence": { "type": "string", "description": "The narrative spine / core belief" },
+    "audience": { "type": "string" },
+    "offer": { "type": "string", "description": "CTA / offer copy" },
+    "platform": { "type": "string", "description": "e.g. instagram, linkedin, x" },
+    "voice": { "type": "string", "description": "Tone and voice guidance" },
+    "campaignAngle": { "type": "string" },
+    "designSystem": {
+      "type": "object",
+      "properties": {
+        "label": { "type": "string" },
+        "rule": { "type": "string" },
+        "visual": { "type": "string" }
+      }
+    },
+    "styleControls": {
+      "type": "object",
+      "properties": {
+        "typography": { "type": "string" },
+        "feel": { "type": "string" },
+        "layout": { "type": "string" },
+        "imagePresence": { "type": "string" }
+      }
+    },
+    "slideCount": { "type": "integer", "description": "Desired slides; generators clamp to 5-9" }
+  }
+}

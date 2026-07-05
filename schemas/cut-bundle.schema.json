@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/corey470/irie-contracts/main/schemas/cut-bundle.schema.json",
+  "title": "Cut Bundle",
+  "description": "A self-contained promo bundle (.iriepromo.json) handed to a browser-local video editor. Everything the editor needs — audio, cover art, clips, timed lyric lines — travels inside one file as data URLs, so the editor can stay fully offline and private.",
+  "type": "object",
+  "required": ["schemaVersion", "lines"],
+  "properties": {
+    "schemaVersion": { "const": "irie.cut.bundle.v1" },
+    "kind": { "enum": ["single", "album"], "description": "Single-track promo or album release bundle" },
+    "source": { "type": "string", "description": "Producing app, e.g. pam, studio" },
+    "title": { "type": "string" },
+    "artist": { "type": "string" },
+    "album": { "type": ["string", "null"] },
+    "trackNo": { "type": ["number", "null"] },
+    "durationSec": { "type": "number" },
+    "persona": { "type": ["string", "null"], "description": "Voice/avatar identifier if one was used" },
+    "audio": { "type": "string", "description": "data: URL, audio/mpeg" },
+    "cover": { "type": "string", "description": "data: URL, canonical cover image" },
+    "covers": { "type": "array", "items": { "type": "string" }, "description": "Additional cover variations as data: URLs" },
+    "clips": { "type": "array", "items": { "type": "string" }, "description": "Video clips as data: URLs" },
+    "lyrics": { "type": "string", "description": "Plain-text lyrics" },
+    "lines": {
+      "type": "array",
+      "description": "Timed lyric/caption cues for the timeline",
+      "items": {
+        "type": "object",
+        "required": ["start", "end", "text"],
+        "properties": {
+          "start": { "type": "number", "description": "Seconds" },
+          "end": { "type": "number", "description": "Seconds" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "description": "Optional promo campaign metadata",
+      "properties": {
+        "channel": { "type": "string" },
+        "teaser": { "type": "string" }
+      }
+    }
+  }
+}

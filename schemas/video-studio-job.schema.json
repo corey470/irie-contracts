@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/corey470/irie-contracts/main/schemas/video-studio-job.schema.json",
+  "title": "Video Studio Job",
+  "description": "A render request dropped as a .video-studio.json file. Producers (content planners, remixers, packagers) never call paid render APIs directly — they write one of these, and the single render gate picks it up, shows the human what it will cost, and only renders after approval. This is the contract that keeps credit spend behind one door.",
+  "type": "object",
+  "required": ["schemaVersion", "source", "createdAt", "approval", "productionItem", "video", "expectedOutputs"],
+  "properties": {
+    "schemaVersion": { "const": "irie.videostudio.job.v1" },
+    "source": { "type": "string", "description": "Which app wrote the job, e.g. content-world, remixer, media-studio" },
+    "createdAt": { "type": "string", "description": "ISO 8601 timestamp" },
+    "approval": {
+      "type": "object",
+      "description": "The spend gate. Rendering must not start until a human approves.",
+      "required": ["required", "spendRisk"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "spendRisk": { "enum": ["none", "metered", "high"] }
+      }
+    },
+    "productionItem": {
+      "type": "object",
+      "required": ["id", "kind", "title"],
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "enum": ["episode_video", "short_video", "promo", "other"] },
+        "title": { "type": "string" },
+        "sourceArtifact": { "type": "string", "description": "Relative path to the script or brief this job renders" }
+      }
+    },
+    "world": {
+      "type": "object",
+      "description": "Optional story-world context when the producer is a narrative planner",
+      "properties": {
+        "id": { "type": "string" },
+        "slug": { "type": "string" },
+        "title": { "type": "string" }
+      }
+    },
+    "story": {
+      "type": "object",
+      "description": "Optional narrative spine carried along so the render stays on-story",
+      "properties": {
+        "spine": { "type": "object" },
+        "metaphor": { "type": "string" },
+        "emotionalGoal": { "type": "string" },
+        "signatureLines": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "video": {
+      "type": "object",
+      "required": ["platform", "aspectRatio", "mode"],
+      "properties": {
+        "platform": { "type": "string", "description": "e.g. YouTube, Reels, TikTok" },
+        "aspectRatio": { "type": "string", "description": "e.g. 16:9, 9:16" },
+        "mode": { "type": "string", "description": "e.g. talking-head, b-roll, hybrid" },
+        "talkingHeadScript": {
+          "type": "object",
+          "properties": {
+            "content": { "type": "string" },
+            "sourceArtifact": { "type": "string" }
+          }
+        },
+        "brollPrompts": { "type": "array", "items": { "type": "string" } },
+        "thumbnailPrompt": { "type": "string" }
+      }
+    },
+    "expectedOutputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Human-readable list of deliverables the approver is agreeing to pay for"
+    }
+  }
+}
